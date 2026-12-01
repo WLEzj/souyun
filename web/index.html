@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>分韵 · 平水韵查韵部</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="bg-shape shape-a"></div>
+    <div class="bg-shape shape-b"></div>
+    <div class="bg-shape shape-c"></div>
+
+    <main class="page">
+      <header class="hero">
+        <p class="eyebrow">平水韵 · 一〇六部</p>
+        <h1>分韵查韵</h1>
+        <p class="subtitle">
+          输入任意一段文字，自动拆字并本地检索每字所属韵部；记录每期已用韵部，让活动轮换不断档。
+        </p>
+        <div class="hero-links">
+          <span class="hero-tag">离线可用</span>
+          <span class="hero-tag">毫秒级查询</span>
+          <span class="hero-tag">平水韵 106 部</span>
+        </div>
+      </header>
+
+      <div id="dataWarning" class="warning hidden">
+        韵部数据尚未生成。请在项目根目录运行 <code>python tools/build_data.py</code> 生成
+        <code>web/data.js</code>，然后重新打开本页面。
+      </div>
+
+      <section class="panel input-panel">
+        <div class="panel-head">
+          <label for="textInput">待查询文本</label>
+          <span class="panel-note">自动忽略标点、空白与重复字</span>
+        </div>
+        <textarea
+          id="textInput"
+          rows="5"
+          placeholder="例如：海内存知己，天涯若比邻。"
+          spellcheck="false"
+        ></textarea>
+
+        <div class="button-row">
+          <button id="queryBtn" type="button" class="primary">查 韵</button>
+          <button id="exampleBtn" type="button" class="ghost">示例</button>
+          <button id="clearBtn" type="button" class="ghost">清空</button>
+        </div>
+        <p class="hint">支持快捷键 <kbd>Ctrl</kbd> + <kbd>Enter</kbd> 直接查韵。</p>
+      </section>
+
+      <section class="panel stat-panel" id="statPanel" hidden>
+        <h2>本组统计</h2>
+        <div class="stat-grid" id="statGrid"></div>
+        <div class="tone-row" id="toneRow"></div>
+      </section>
+
+      <section class="panel overview-panel" id="overviewPanel" hidden>
+        <div class="panel-head">
+          <h2>韵部总览</h2>
+          <div class="overview-legend">
+            <span class="legend fresh">未用</span>
+            <span class="legend used">已用</span>
+            <span class="legend hit">本次命中</span>
+          </div>
+        </div>
+        <div class="overview-toolbar">
+          <div class="filter-group" id="filterGroup">
+            <button class="filter active" data-filter="all">全部</button>
+            <button class="filter" data-filter="hit">本次命中</button>
+            <button class="filter" data-filter="unused">未用</button>
+            <button class="filter" data-filter="used">已用</button>
+          </div>
+          <p class="unused-hint" id="unusedHint"></p>
+        </div>
+        <div class="overview-grid" id="overviewGrid"></div>
+      </section>
+
+      <section class="panel results-panel" id="resultsPanel" hidden>
+        <div class="panel-head">
+          <h2>按韵部分组</h2>
+          <button id="copyBtn" type="button" class="ghost small">复制结果</button>
+        </div>
+        <div id="groupList" class="group-list"></div>
+      </section>
+
+      <section class="panel record-panel" id="recordPanel" hidden>
+        <h2>记一期 · 已用韵部</h2>
+        <p class="panel-note">
+          把本次命中的韵部记为「已用」，用于保证每期尽量轮换不同韵部（保存在本浏览器）。
+        </p>
+        <div class="record-row">
+          <input id="recordLabel" type="text" placeholder="期号 / 主题词（可选）" />
+          <button id="recordBtn" type="button" class="primary">记为已用一期</button>
+        </div>
+        <div class="record-meta">
+          <span id="usedCount"></span>
+          <button id="clearHistoryBtn" type="button" class="ghost small danger">清除全部记录</button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+
+      <section class="panel details-panel" id="detailsPanel" hidden>
+        <h2>逐字明细</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>字</th>
+                <th>韵部</th>
+                <th>声调</th>
+                <th>平仄</th>
+                <th>标记</th>
+              </tr>
+            </thead>
+            <tbody id="detailsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>
+          韵书依《平水韵》一〇六部 · 本地字典查询 · 数据开源（MIT）
+        </p>
+      </footer>
+    </main>
+
+    <div id="toast" class="toast" hidden></div>
+    <div id="tileTooltip" class="tile-tooltip" hidden></div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

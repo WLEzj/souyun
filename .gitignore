@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# 构建缓存（build_data.py 下载的原始数据）
+tools/.cache/
+
+# 本地配置
+.claude/settings.local.json
+
+# 与静态网页无关的旧脚本与资料
+python脚本使用指南.docx
+souyun_rhyme_crawler.py
+souyun_rhyme_web.py
+souyun_rhyme_kdocs_dbt.py
+record.txt
