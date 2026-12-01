@@ -17,10 +17,10 @@
 直接用浏览器打开即可，无需安装、无需服务器：
 
 ```
-双击 web/index.html
+双击 index.html
 ```
 
-也可以用任意静态服务器托管 `web/` 目录。
+也可以用任意静态服务器托管项目根目录（`index.html` 与 `web/` 同级）。
 
 ## 数据与重建
 
@@ -38,8 +38,8 @@ python tools/build_data.py
 ## 目录结构
 
 ```
-web/                静态网页（核心）
-  index.html        页面结构
+index.html          页面入口
+web/
   style.css         样式
   app.js            查询逻辑与交互
   data.js           韵字字典（由 tools/build_data.py 生成）
